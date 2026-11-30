@@ -794,3 +794,15 @@ html {
     color: var(--text-color);
     cursor: pointer;
 }
+
+/* Heller Modus: mehr Kontrast (Wunsch Alex 2026-11-30).
+   Karten weiss mit sichtbarem Rand auf grauem Grund, --text-light dunkler (WCAG AA),
+   Icons/Info-Knoepfe voll deckend. Dunkler Modus bleibt unveraendert. */
+:root:not([data-theme="dark"]) { --background-color: #eef1f5; --text-light: #4a5568; --border-color: #cbd5e0; --secondary-color: #2d3748; }
+:root:not([data-theme="dark"]) .link-card { background: #fff; border: 1px solid var(--border-color); box-shadow: var(--shadow); }
+:root:not([data-theme="dark"]) .link-card:hover { border-color: var(--hover-color); }
+:root:not([data-theme="dark"]) .link-icon { opacity: 1; }
+/* nur Touch: am PC bleibt der Info-Knopf bis zum Hover unsichtbar; Farbe kommt schon aus --text-light */
+@media (hover: none) { :root:not([data-theme="dark"]) .link-info-btn { opacity: .9; } }
+:root:not([data-theme="dark"]) .category-title { color: #2d3748; font-weight: 700; }
+:root:not([data-theme="dark"]) .link-icon img, :root:not([data-theme="dark"]) .link-icon svg { outline: 1px solid rgba(0, 0, 0, .18); }
