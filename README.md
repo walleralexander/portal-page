@@ -31,7 +31,9 @@ Open http://localhost
 
 ## Configuration
 
-Edit `config/links.yaml` to customize your portal:
+On portal.vmcv.at the welcome text, categories and links are edited on https://admin.vmcv.at (page "Portal", permission required). Every save puts the previous version into `config/.backups/` and replaces `config/links.yaml` as a whole; comments below the file header are dropped. `config/`, `config/.backups/` and `links.yaml` belong to uid 1000 for this.
+
+All other settings, and other installations: edit `config/links.yaml`:
 
 ```yaml
 # Site settings
